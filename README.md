@@ -102,6 +102,16 @@ if (updateCauses) {
     echo("Build was not started by a PR update")
 }
 
+// Ready for review
+def readyForReviewCauses = currentBuild.getBuildCauses("com.adobe.jenkins.github_pr_comment_build.GitHubPullRequestReadyForReviewCause")
+if (readyForReviewCauses) {
+    for (def readyForReviewCause : readyForReviewCauses) {
+        echo("""Ready For Review Author: ${readyForReviewCause.readyForReviewAuthor} (${readyForReviewCause.pullRequestUrl})""")
+    }
+} else {
+    echo("Build was not started by a draft PR marked as ready for review")
+}
+
 // Check runs
 def checkRunCauses = currentBuild.getBuildCauses("com.adobe.jenkins.github_pr_comment_build.GitHubPullRequestCheckRunCause")
 if (checkRunCauses) {
